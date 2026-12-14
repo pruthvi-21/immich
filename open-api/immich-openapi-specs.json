@@ -7219,6 +7219,35 @@
         "x-immich-state": "Stable"
       }
     },
+    "/immy/features": {
+      "get": {
+        "description": "List the features Immy's server adds to Immich. Plain Immich has no such endpoint, so a client that gets a 404 here is talking to plain Immich.",
+        "operationId": "getImmyFeatures",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImmyFeaturesResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "summary": "Get Immy's features",
+        "tags": [
+          "Immy"
+        ],
+        "x-immich-history": [
+          {
+            "version": "v3.4.1",
+            "state": "Added"
+          }
+        ]
+      }
+    },
     "/jobs": {
       "get": {
         "deprecated": true,
@@ -18771,6 +18800,10 @@
       "description": "Endpoints for specialized views, such as the folder view."
     },
     {
+      "name": "Immy",
+      "description": "Features Immy's server adds to Immich."
+    },
+    {
       "name": "Workflows",
       "description": "A workflow is a set of actions that run whenever a triggering event occurs. Workflows also can include filters to further limit execution."
     }
@@ -23112,6 +23145,21 @@
           "webp"
         ],
         "type": "string"
+      },
+      "ImmyFeaturesResponseDto": {
+        "properties": {
+          "features": {
+            "description": "Immy's features this server has, such as smart-albums. Clients ignore names they don't know.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "features"
+        ],
+        "type": "object"
       },
       "IntegrityReport": {
         "description": "Integrity report type",

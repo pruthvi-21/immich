@@ -1303,6 +1303,7 @@ export enum ApiTag {
   Users = 'Users',
   Views = 'Views',
   Workflows = 'Workflows',
+  Immy = 'Immy',
 }
 
 export const WorkflowTriggerSchema = z

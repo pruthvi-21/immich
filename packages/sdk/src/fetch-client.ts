@@ -1772,6 +1772,10 @@ export type FaceDto = {
     /** Face ID */
     id: string;
 };
+export type ImmyFeaturesResponseDto = {
+    /** Immy's features this server has, such as smart-albums. Clients ignore names they don't know. */
+    features: string[];
+};
 export type QueueStatisticsDto = {
     /** Number of active jobs */
     active: number;
@@ -5628,6 +5632,17 @@ export function reassignFacesById({ id, faceDto }: {
         method: "PUT",
         body: faceDto
     })));
+}
+/**
+ * Get Immy's features
+ */
+export function getImmyFeatures(opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchJson<{
+        status: 200;
+        data: ImmyFeaturesResponseDto;
+    }>("/immy/features", {
+        ...opts
+    }));
 }
 /**
  * Retrieve queue counts and status
