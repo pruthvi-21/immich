@@ -1,0 +1,109 @@
+# Immy's Immich
+
+This fork is Immich plus the server features that [Immy](https://github.com/pruthvi-21/immy), the Android app, needs. It's
+a released version of Immich with our features on top, kept apart from Immich's own code so that each new release
+merges in cheaply.
+
+## Branches
+
+| Branch            | What it is                                                                                                  |
+| ----------------- | ----------------------------------------------------------------------------------------------------------- |
+| `main`            | Immich's development branch, untouched. Synced with GitHub's "Sync fork" whenever. Never built or deployed. |
+| `immy`            | The default branch and what runs: an Immich release plus our features.                                      |
+| `feat/…`, `fix/…` | One per piece of work, from `immy`, merged back into it when done and tested.                               |
+
+## Updating to a new Immich release
+
+Merge Immich's **release tags**, never the tip of `main`: between releases `main` carries unreleased code and database
+migrations that aren't finished.
+
+```bash
+git fetch upstream tag v3.6.0 --no-tags   # upstream = https://github.com/immich-app/immich.git
+git switch immy
+git merge v3.6.0
+```
+
+Then go through [Immich files we touch](#immich-files-we-touch) for clashes, run the tests, try the build on the trial
+copy, and deploy. Aim for every couple of months, and sooner for a security fix.
+
+## Where our code lives
+
+- **Our own folder:** `server/src/immy/`, with our services, endpoints, tables, migrations' tables and tests.
+- **Immich's files get hooks only:** the least change that calls into our folder. Every one is listed below, with why.
+- **Tables start with `immy_`.** Migrations go in Immich's usual folder and `ORDER` file, so an update only meets ours
+  at the end of that list.
+- **Endpoints live under `/api/immy/`**, so a future Immich endpoint can't clash with ours. Immich's own responses get
+  only small additions, such as whether an album is smart.
+- **Going back to plain Immich** must stay possible: drop the `immy_` tables and swap the image back. Our features
+  leave Immich's own data in a state plain Immich understands.
+
+## Tools
+
+Immich's repository pins its tools with [mise](https://mise.jdx.dev): `mise install` fetches the right Node and pnpm
+into mise's own folder. Then, once:
+
+```bash
+pnpm install --frozen-lockfile --filter immich...
+pnpm --filter @immich/sdk --filter @immich/plugin-sdk build
+```
+
+Set `MISE_LOCKFILE=false` (or `lockfile = false` in mise's settings) so mise doesn't rewrite `mise.lock`.
+
+After changing an endpoint or response, regenerate the API description and the TypeScript client:
+
+```bash
+cd server && pnpm build && node ./dist/bin/sync-open-api.js && cd ..
+oazapfts --optimistic --argumentStyle=object --useEnumType --allSchemas \
+  open-api/immich-openapi-specs.json packages/sdk/src/fetch-client.ts
+```
+
+The Dart client for Immich's own mobile app isn't regenerated: that app doesn't use our endpoints.
+
+## Plain Immich keeps working with Immy
+
+`GET /api/immy/features` lists the features this server has, for example `["smart-albums"]`. Immy shows a feature only
+when its server lists it, and on plain Immich, where the endpoint doesn't exist, behaves as it always has.
+
+## Testing
+
+1. **Unit tests:** `pnpm --filter immich test`.
+2. **Medium tests**, against a real Postgres in Docker: `pnpm --filter immich test:medium`.
+3. **The trial copy:** a second Immich stack on port 2285, kept outside this repository beside the real one
+   (`~/Docker/immich-trial`). It has its own copy of the real database, which `refresh.sh` replaces with a fresh one,
+   and sees the real photos read-only. It has no machine learning. Every build runs there before it reaches the real
+   library: set `TRIAL_IMAGE` in its `.env`, then `docker compose up -d`.
+
+## Building and deploying
+
+Images are built on the Mac, never by GitHub Actions: this fork is public, and so would its images be.
+
+- `immy/build-image.sh <n>` builds `immy-immich-server:v<Immich's version>-immy.<n>`, e.g. `v3.4.1-immy.1`. A build
+  with uncommitted changes gets `-dirty` on its tag and is for the trial copy only.
+- Only the server image is ours; the machine-learning image stays Immich's.
+- Each deploy: back up the database, set the new tag in the compose file, restart. To go back, set the previous tag,
+  and restore the backup if a migration ran.
+
+## Each feature
+
+1. A short design note, with a mockup if it has screens.
+2. Server: tables, logic, endpoints, tests.
+3. The API description regenerated.
+4. Immy's screens.
+5. The trial copy, then the real server.
+6. Web screens only when wanted: Immy comes first.
+
+## Features
+
+| Feature                                                                          | Status  |
+| -------------------------------------------------------------------------------- | ------- |
+| `GET /api/immy/features`: which of these the server has                          | Done    |
+| Smart albums: albums kept matching a saved search, no adding or removing by hand | Planned |
+
+## Immich files we touch
+
+| File                                                                     | Why                                                                      |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `server/src/controllers/index.ts`                                        | Adds `immyControllers` from `src/immy/index.ts` to Immich's controllers. |
+| `server/src/enum.ts`                                                     | `ApiTag.Immy`, the API description's group for our endpoints.            |
+| `server/src/constants.ts`                                                | The description of `ApiTag.Immy`.                                        |
+| `open-api/immich-openapi-specs.json`, `packages/sdk/src/fetch-client.ts` | Generated: regenerate after a merge, don't merge by hand.                |
