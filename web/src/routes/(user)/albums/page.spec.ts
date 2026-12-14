@@ -74,3 +74,14 @@ test('sidebar left open closes again when a narrow page renders', async ({ rende
   expect(sidebarStore.isOpen).toBe(false);
   await page.viewport(1280, 720);
 });
+
+// Immy
+test('marks smart albums with a gear', async ({ data, render, app }) => {
+  data.addAlbums(factory.album({ albumName: 'Favourites', isSmart: true }));
+  data.addAlbums(factory.album({ albumName: 'Holiday', isSmart: false }));
+
+  await render(Page, load);
+
+  await expect.element(app.albums.card('Favourites').getByTestId('album-smart')).toBeVisible();
+  await expect.element(app.albums.card('Holiday').getByTestId('album-smart')).not.toBeInTheDocument();
+});

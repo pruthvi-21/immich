@@ -188,6 +188,8 @@ export const AlbumResponseSchema = z
     isActivityEnabled: z.boolean().describe('Activity feed enabled'),
     order: AssetOrderSchema.optional(),
     contributorCounts: z.array(ContributorCountResponseSchema).optional(),
+    // Immy: smart albums are filled by their rules, never by hand.
+    isSmart: z.boolean().optional().describe('Is a smart album, filled by its rules (Immy)'),
   })
   .meta({ id: 'AlbumResponseDto' });
 

@@ -98,3 +98,14 @@ test('deleting a comment keeps the other comments', async ({ data, router, rende
   await expect.element(page.getByText('third', { exact: true })).toBeVisible();
   expect(api.deleteActivity).toHaveBeenCalledWith({ params: { id: comments[1].id } });
 });
+
+// Immy
+test('marks a smart album beside its title', async ({ data, router, render }) => {
+  const album = factory.album({ isSmart: true });
+  data.addAlbums(album);
+  await router.goto(Route.viewAlbum(album), { albumId: album.id });
+
+  await render(Page, load);
+
+  await expect.element(page.getByTestId('album-smart')).toBeVisible();
+});

@@ -21,8 +21,9 @@
     recentAlbums: createQuery(getRecentAlbumsQuery, () => queryClient),
   };
 
-  const albums = $derived(queries.albums.data ?? []);
-  const recentAlbums = $derived(queries.recentAlbums.data ?? []);
+  // Immy: smart albums are filled by their rules, so nothing can be added to them by hand.
+  const albums = $derived((queries.albums.data ?? []).filter(({ isSmart }) => !isSmart));
+  const recentAlbums = $derived((queries.recentAlbums.data ?? []).filter(({ isSmart }) => !isSmart));
   const loading = $derived(queries.albums.isPending);
   let search = $state('');
   let selectedRowIndex: number = $state(-1);

@@ -96,25 +96,31 @@ Images are built on the Mac, never by GitHub Actions: this fork is public, and s
 
 ## Features
 
-| Feature                                                                                                  | Status      |
-| -------------------------------------------------------------------------------------------------------- | ----------- |
-| `GET /api/immy/features`: which of these the server has                                                  | Done        |
-| [Smart albums](immy/smart-albums.md): albums kept matching a saved search, no adding or removing by hand | Server done |
+| Feature                                                                                                  | Status                      |
+| -------------------------------------------------------------------------------------------------------- | --------------------------- |
+| `GET /api/immy/features`: which of these the server has                                                  | Done                        |
+| [Smart albums](immy/smart-albums.md): albums kept matching a saved search, no adding or removing by hand | Server, Immy app, web marks |
 
 ## Immich files we touch
 
-| File                                                                     | Why                                                                                                  |
-| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| `server/src/controllers/index.ts`                                        | Adds `immyControllers` from `src/immy/index.ts` to Immich's controllers.                             |
-| `server/src/services/index.ts`                                           | Adds `immyServices`, which is also where events and jobs find their handlers.                        |
-| `server/src/repositories/index.ts`                                       | Adds `immyRepositories` from `src/immy/repositories.ts`.                                             |
-| `server/src/enum.ts`                                                     | `ApiTag.Immy`; `JobName.ImmySmartAlbumSync`; `DatabaseLock.ImmyMigrations` and `ImmySmartAlbumSync`. |
-| `server/src/constants.ts`                                                | The description of `ApiTag.Immy`.                                                                    |
-| `server/src/types.ts`                                                    | The `ImmySmartAlbumSync` job's item.                                                                 |
-| `server/src/repositories/job.repository.ts`                              | The sync job's 5 s delay and deduplication.                                                          |
-| `server/src/repositories/event.repository.ts`                            | The `ImmyAssetsUpdate` signal.                                                                       |
-| `server/src/repositories/database.repository.ts`                         | `immy_` tables left out of Immich's schema check.                                                    |
-| `server/src/services/asset.service.ts`                                   | Emits `ImmyAssetsUpdate` when photos are edited (favourite, archive and so on).                      |
-| `server/src/services/album.service.ts`                                   | Refuses adding and removing photos by hand in smart albums, through `src/immy/smart-album.guard.ts`. |
-| `server/test/medium/specs/services/asset.service.spec.ts`                | Its mocked events answer `ImmyAssetsUpdate`.                                                         |
-| `open-api/immich-openapi-specs.json`, `packages/sdk/src/fetch-client.ts` | Generated: regenerate after a merge, don't merge by hand.                                            |
+| File                                                                                                           | Why                                                                                                                            |
+| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `server/src/controllers/index.ts`                                                                              | Adds `immyControllers` from `src/immy/index.ts` to Immich's controllers.                                                       |
+| `server/src/services/index.ts`                                                                                 | Adds `immyServices`, which is also where events and jobs find their handlers.                                                  |
+| `server/src/repositories/index.ts`                                                                             | Adds `immyRepositories` from `src/immy/repositories.ts`.                                                                       |
+| `server/src/enum.ts`                                                                                           | `ApiTag.Immy`; `JobName.ImmySmartAlbumSync`; `DatabaseLock.ImmyMigrations` and `ImmySmartAlbumSync`.                           |
+| `server/src/constants.ts`                                                                                      | The description of `ApiTag.Immy`.                                                                                              |
+| `server/src/types.ts`                                                                                          | The `ImmySmartAlbumSync` job's item.                                                                                           |
+| `server/src/repositories/job.repository.ts`                                                                    | The sync job's 5 s delay and deduplication.                                                                                    |
+| `server/src/repositories/event.repository.ts`                                                                  | The `ImmyAssetsUpdate` signal.                                                                                                 |
+| `server/src/repositories/database.repository.ts`                                                               | `immy_` tables left out of Immich's schema check.                                                                              |
+| `server/src/services/asset.service.ts`                                                                         | Emits `ImmyAssetsUpdate` when photos are edited (favourite, archive and so on).                                                |
+| `server/src/services/album.service.ts`                                                                         | Refuses adding and removing photos by hand in smart albums, through `src/immy/smart-album.guard.ts`; sets `isSmart` on albums. |
+| `server/test/medium/specs/services/asset.service.spec.ts`                                                      | Its mocked events answer `ImmyAssetsUpdate`.                                                                                   |
+| `server/src/dtos/album.dto.ts`                                                                                 | `isSmart` on `AlbumResponseDto`.                                                                                               |
+| `i18n/en.json`                                                                                                 | `smart_album_filled_by_rules`, English only; other languages fall back to it.                                                  |
+| `web/src/lib/components/album-page/AlbumCard.svelte`, `AlbumsTableRow.svelte`                                  | The gear on smart albums.                                                                                                      |
+| `web/src/routes/(user)/albums/[albumId=id]/[[photos=photos]]/[[assetId=id]]/AlbumTitle.svelte`, `+page.svelte` | The gear beside a smart album's title.                                                                                         |
+| `web/src/lib/modals/AlbumPickerModal.svelte`                                                                   | Leaves smart albums out of "Add to album" and the workflow album picker.                                                       |
+| `web/src/routes/(user)/albums/page.spec.ts`, `…/[albumId=id]/…/page.spec.ts`                                   | Tests for the gear, at the end of each file.                                                                                   |
+| `open-api/immich-openapi-specs.json`, `packages/sdk/src/fetch-client.ts`                                       | Generated: regenerate after a merge, don't merge by hand.                                                                      |

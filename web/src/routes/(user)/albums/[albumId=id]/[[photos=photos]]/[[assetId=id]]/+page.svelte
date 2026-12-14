@@ -309,7 +309,7 @@
           {#if viewMode !== AlbumPageViewMode.SELECT_THUMBNAIL}
             <!-- ALBUM TITLE -->
             <section class="pt-8 md:pt-24">
-              <AlbumTitle id={album.id} albumName={album.albumName} {isEditor} />
+              <AlbumTitle id={album.id} albumName={album.albumName} {isEditor} isSmart={album.isSmart} />
 
               {#if album.assetCount > 0}
                 <AlbumSummary {album} />

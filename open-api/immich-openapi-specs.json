@@ -20571,6 +20571,10 @@
             "description": "Activity feed enabled",
             "type": "boolean"
           },
+          "isSmart": {
+            "description": "Is a smart album, filled by its rules (Immy)",
+            "type": "boolean"
+          },
           "lastModifiedAssetTimestamp": {
             "description": "Last modified asset timestamp",
             "format": "date-time",

@@ -145,6 +145,20 @@ describe(SmartAlbumService.name, () => {
     await expect(albumAssetIds(ordinary.id)).resolves.toEqual([other.id]);
   });
 
+  it('marks smart albums in the album list and on the album', async () => {
+    const { sut, ctx, albumService } = setup();
+    const { user } = await ctx.newUser();
+    const auth = factory.auth({ user });
+    const { album: ordinary } = await ctx.newAlbum({ ownerId: user.id });
+    const smart = await sut.create(auth, { albumName: 'Favourites', filter: { isFavorite: { eq: true } } });
+
+    const albums = await albumService.getAll(auth, {});
+
+    expect(albums.find(({ id }) => id === ordinary.id)?.isSmart).toBe(false);
+    expect(albums.find(({ id }) => id === smart.albumId)?.isSmart).toBe(true);
+    await expect(albumService.get(auth, smart.albumId)).resolves.toMatchObject({ isSmart: true });
+  });
+
   it('makes an ordinary album smart, and stopping it leaves its photos', async () => {
     const { sut, ctx, smartAlbumRepository, albumAssetIds } = setup();
     const { user } = await ctx.newUser();

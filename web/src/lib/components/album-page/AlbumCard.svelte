@@ -3,7 +3,8 @@
   import { authManager } from '#lib/managers/auth-manager.svelte.ts';
   import { getShortDateRange } from '#lib/utils/date-time.ts';
   import { type AlbumResponseDto } from '@immich/sdk';
-  import { ContextMenuButton, type MenuItems } from '@immich/ui';
+  import { Badge, ContextMenuButton, type MenuItems } from '@immich/ui';
+  import { mdiCogOutline } from '@mdi/js';
   import { t } from 'svelte-i18n';
 
   type Props = {
@@ -64,7 +65,7 @@
       </p>
     {/if}
 
-    <span class="flex gap-2 text-sm dark:text-immich-dark-fg" data-testid="album-details">
+    <span class="flex items-center gap-2 text-sm dark:text-immich-dark-fg" data-testid="album-details">
       {#if showItemCount}
         <p>
           {$t('items_count', { values: { count: album.assetCount } })}
@@ -85,6 +86,19 @@
         {/if}
       {:else if album.shared}
         <p>{$t('shared')}</p>
+      {/if}
+
+      <!-- Immy: smart albums are filled by their rules -->
+      {#if album.isSmart}
+        <Badge
+          size="tiny"
+          shape="round"
+          leadingIcon={mdiCogOutline}
+          title={$t('smart_album_filled_by_rules')}
+          data-testid="album-smart"
+        >
+          {$t('smart_album')}
+        </Badge>
       {/if}
     </span>
   </div>

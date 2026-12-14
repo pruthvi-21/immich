@@ -66,6 +66,7 @@ export class AlbumService extends BaseService {
     // Get asset count for each album. Then map the result to an object:
     // { [albumId]: assetCount }
     const results = await this.albumRepository.getMetadataForIds(albums.map((album) => album.id));
+    const smartAlbumIds = await this.getSmartAlbumIds(albums.map((album) => album.id));
     const albumMetadata: Record<string, AlbumAssetCount> = {};
     for (const metadata of results) {
       albumMetadata[metadata.albumId] = metadata;
@@ -75,6 +76,7 @@ export class AlbumService extends BaseService {
       ...mapAlbum(album),
       sharedLinks: undefined,
       ...mapAlbumMetadata(albumMetadata[album.id]),
+      isSmart: smartAlbumIds.has(album.id),
     }));
   }
 
@@ -365,6 +367,12 @@ export class AlbumService extends BaseService {
 
   private async mapWithMetadata(album: MapAlbumDto, auth?: AuthDto): Promise<AlbumResponseDto> {
     const [metadata] = await this.albumRepository.getMetadataForIds([album.id]);
-    return { ...mapAlbum(album, { auth }), ...mapAlbumMetadata(metadata) };
+    const smartAlbumIds = await this.getSmartAlbumIds([album.id]);
+    return { ...mapAlbum(album, { auth }), ...mapAlbumMetadata(metadata), isSmart: smartAlbumIds.has(album.id) };
+  }
+
+  // Immy: which of these albums are smart albums.
+  private getSmartAlbumIds(albumIds: string[]): Promise<Set<string>> {
+    return this.smartAlbumRepository?.getSmartAlbumIds(albumIds) ?? Promise.resolve(new Set<string>());
   }
 }

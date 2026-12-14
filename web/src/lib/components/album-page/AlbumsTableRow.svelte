@@ -7,7 +7,7 @@
   import { locale } from '#lib/stores/preferences.store.ts';
   import { AlbumUserRole, type AlbumResponseDto } from '@immich/sdk';
   import { Icon, menuManager } from '@immich/ui';
-  import { mdiShareVariantOutline } from '@mdi/js';
+  import { mdiCogOutline, mdiShareVariantOutline } from '@mdi/js';
   import { t } from 'svelte-i18n';
   import { goto } from '$app/navigation';
 
@@ -48,6 +48,10 @@
 >
   <td class="text-md w-8/12 items-center text-start text-ellipsis sm:w-4/12 md:w-4/12 xl:w-[30%] 2xl:w-[40%]">
     {album.albumName}
+    <!-- Immy: smart albums are filled by their rules -->
+    {#if album.isSmart}
+      <Icon icon={mdiCogOutline} size="16" class="ms-1 inline opacity-70" title={$t('smart_album_filled_by_rules')} />
+    {/if}
     {#if album.shared}
       <Icon
         icon={mdiShareVariantOutline}
