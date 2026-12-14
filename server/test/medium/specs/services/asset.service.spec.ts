@@ -25,7 +25,7 @@ let defaultDatabase: Kysely<DB>;
 
 // eslint-disable-next-line unicorn/no-unnecessary-parameters
 const setup = (db?: Kysely<DB>) => {
-  return newMediumService(AssetService, {
+  const medium = newMediumService(AssetService, {
     database: db || defaultDatabase,
     real: [
       AssetRepository,
@@ -39,6 +39,9 @@ const setup = (db?: Kysely<DB>) => {
     ],
     mock: [EventRepository, LoggingRepository, JobRepository, StorageRepository, OcrRepository],
   });
+  // Immy: edits emit ImmyAssetsUpdate, for smart albums.
+  medium.ctx.getMock(EventRepository).emit.mockResolvedValue();
+  return medium;
 };
 
 beforeAll(async () => {

@@ -291,7 +291,7 @@ export class DatabaseRepository {
       functions: { ignoreExtra: false },
       parameters: { ignoreExtra: true },
       extensions: { ignoreExtra: true },
-      ignorePrefixes: ['futo_backups_'],
+      ignorePrefixes: ['futo_backups_', 'immy_'],
     });
 
     return drift;

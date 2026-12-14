@@ -54,6 +54,8 @@ type EventMap = {
   AssetDelete: [{ assetId: string; userId: string }];
   AssetMetadataExtracted: [{ assetId: string; userId: string; source?: JobSource }];
   AssetOcrExtracted: [{ assetId: string; userId: string }];
+  /** Immy: photos' favourite, archive or other fields changed */
+  ImmyAssetsUpdate: [{ assetIds: string[]; userId: string }];
 
   // asset bulk events
   AssetTrashAll: [{ assetIds: string[]; userId: string }];
