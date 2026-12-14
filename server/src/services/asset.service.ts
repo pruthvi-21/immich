@@ -116,6 +116,8 @@ export class AssetService extends BaseService {
       throw new BadRequestException('Asset not found');
     }
 
+    await this.eventRepository.emit('ImmyAssetsUpdate', { assetIds: [id], userId: auth.user.id });
+
     if (!wroteMetadata) {
       this.websocketRepository.clientSend('on_asset_update', auth.user.id, mapAsset(asset, { auth }));
     }
@@ -175,6 +177,8 @@ export class AssetService extends BaseService {
     if (visibility === AssetVisibility.Locked) {
       await this.albumRepository.removeAssetsFromAll(ids);
     }
+
+    await this.eventRepository.emit('ImmyAssetsUpdate', { assetIds: ids, userId: auth.user.id });
 
     if (shouldWriteSidecar) {
       await this.jobRepository.queueAll(ids.map((id) => ({ name: JobName.SidecarWrite, data: { id } })));

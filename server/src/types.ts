@@ -442,6 +442,9 @@ export type JobItem =
   // Workflow
   | { name: JobName.WorkflowAssetTrigger; data: { workflowId: string; assetId: string; trigger: WorkflowTrigger } }
 
+  // Immy
+  | { name: JobName.ImmySmartAlbumSync; data?: IBaseJob }
+
   // Integrity
   | { name: JobName.IntegrityUntrackedFilesQueueAll; data?: IIntegrityJob }
   | { name: JobName.IntegrityUntrackedFiles; data: IIntegrityUntrackedFilesJob }

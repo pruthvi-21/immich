@@ -281,6 +281,10 @@ export class JobRepository {
       case JobName.DatabaseBackup: {
         return { deduplication: { id: JobName.DatabaseBackup } };
       }
+      case JobName.ImmySmartAlbumSync: {
+        // Runs 5 s after a signal; further signals in those 5 s share it, and later ones queue one more sync.
+        return { delay: 5000, deduplication: { id: JobName.ImmySmartAlbumSync, ttl: 5000 } };
+      }
       default: {
         return null;
       }

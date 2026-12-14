@@ -967,6 +967,9 @@ export enum JobName {
   // Workflow
   WorkflowAssetTrigger = 'WorkflowAssetTrigger',
 
+  // Immy
+  ImmySmartAlbumSync = 'ImmySmartAlbumSync',
+
   // Integrity
   IntegrityUntrackedFilesQueueAll = 'IntegrityUntrackedFilesQueueAll',
   IntegrityUntrackedFiles = 'IntegrityUntrackedFiles',
@@ -1034,6 +1037,9 @@ export enum DatabaseLock {
   HlsSessionCleanup = 850,
   FacialRecognition = 900,
   DuplicateDetection = 1000,
+  // Immy
+  ImmyMigrations = 4200,
+  ImmySmartAlbumSync = 4201,
 }
 
 export enum MaintenanceAction {

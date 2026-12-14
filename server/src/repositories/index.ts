@@ -1,3 +1,4 @@
+import { immyRepositories } from 'src/immy/repositories.js';
 import { AccessRepository } from 'src/repositories/access.repository.js';
 import { ActivityRepository } from 'src/repositories/activity.repository.js';
 import { AlbumUserRepository } from 'src/repositories/album-user.repository.js';
@@ -118,4 +119,5 @@ export const repositories = [
   WebAuthnRepository,
   WebsocketRepository,
   WorkflowRepository,
+  ...immyRepositories,
 ];

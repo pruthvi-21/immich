@@ -7248,6 +7248,305 @@
         ]
       }
     },
+    "/immy/smart-albums": {
+      "get": {
+        "description": "The caller's smart albums, with their rules and how their last sync went.",
+        "operationId": "getSmartAlbums",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SmartAlbumResponseDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "cookie": []
+          },
+          {
+            "api_key": []
+          }
+        ],
+        "summary": "List smart albums",
+        "tags": [
+          "Immy"
+        ],
+        "x-immich-history": [
+          {
+            "version": "v3.4.1",
+            "state": "Added"
+          }
+        ],
+        "x-immich-permission": "album.read"
+      },
+      "post": {
+        "description": "Creates an album that holds whatever matches its rules, and fills it.",
+        "operationId": "createSmartAlbum",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SmartAlbumCreateDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmartAlbumResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "cookie": []
+          },
+          {
+            "api_key": []
+          }
+        ],
+        "summary": "Create a smart album",
+        "tags": [
+          "Immy"
+        ],
+        "x-immich-history": [
+          {
+            "version": "v3.4.1",
+            "state": "Added"
+          }
+        ],
+        "x-immich-permission": "album.create"
+      }
+    },
+    "/immy/smart-albums/preview": {
+      "post": {
+        "description": "How many photos and videos a smart album with these rules would hold. Nothing is saved.",
+        "operationId": "previewSmartAlbum",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SmartAlbumPreviewDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmartAlbumPreviewResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "cookie": []
+          },
+          {
+            "api_key": []
+          }
+        ],
+        "summary": "Preview smart album rules",
+        "tags": [
+          "Immy"
+        ],
+        "x-immich-history": [
+          {
+            "version": "v3.4.1",
+            "state": "Added"
+          }
+        ],
+        "x-immich-permission": "album.read"
+      }
+    },
+    "/immy/smart-albums/{id}": {
+      "delete": {
+        "description": "Turns a smart album back into an ordinary album. Its photos stay.",
+        "operationId": "deleteSmartAlbum",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "cookie": []
+          },
+          {
+            "api_key": []
+          }
+        ],
+        "summary": "Stop a smart album",
+        "tags": [
+          "Immy"
+        ],
+        "x-immich-history": [
+          {
+            "version": "v3.4.1",
+            "state": "Added"
+          }
+        ],
+        "x-immich-permission": "album.update"
+      },
+      "get": {
+        "description": "A smart album's rules and last sync.",
+        "operationId": "getSmartAlbum",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmartAlbumResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "cookie": []
+          },
+          {
+            "api_key": []
+          }
+        ],
+        "summary": "Get a smart album",
+        "tags": [
+          "Immy"
+        ],
+        "x-immich-history": [
+          {
+            "version": "v3.4.1",
+            "state": "Added"
+          }
+        ],
+        "x-immich-permission": "album.read"
+      },
+      "put": {
+        "description": "Gives a smart album new rules, or makes an ordinary album smart, and brings its photos in line with them: photos that no longer match leave the album.",
+        "operationId": "updateSmartAlbum",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SmartAlbumUpdateDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SmartAlbumResponseDto"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "cookie": []
+          },
+          {
+            "api_key": []
+          }
+        ],
+        "summary": "Set smart album rules",
+        "tags": [
+          "Immy"
+        ],
+        "x-immich-history": [
+          {
+            "version": "v3.4.1",
+            "state": "Added"
+          }
+        ],
+        "x-immich-permission": "album.update"
+      }
+    },
     "/jobs": {
       "get": {
         "deprecated": true,
@@ -23303,6 +23602,7 @@
           "OcrQueueAll",
           "Ocr",
           "WorkflowAssetTrigger",
+          "ImmySmartAlbumSync",
           "IntegrityUntrackedFilesQueueAll",
           "IntegrityUntrackedFiles",
           "IntegrityUntrackedRefresh",
@@ -29278,6 +29578,111 @@
           "email",
           "name",
           "password"
+        ],
+        "type": "object"
+      },
+      "SmartAlbumCreateDto": {
+        "properties": {
+          "albumName": {
+            "description": "Album name",
+            "minLength": 1,
+            "type": "string"
+          },
+          "filter": {
+            "$ref": "#/components/schemas/SearchFilter",
+            "description": "The rules: the search filter whose matches the album holds"
+          }
+        },
+        "required": [
+          "albumName",
+          "filter"
+        ],
+        "type": "object"
+      },
+      "SmartAlbumPreviewDto": {
+        "properties": {
+          "filter": {
+            "$ref": "#/components/schemas/SearchFilter",
+            "description": "The rules to try"
+          }
+        },
+        "required": [
+          "filter"
+        ],
+        "type": "object"
+      },
+      "SmartAlbumPreviewResponseDto": {
+        "properties": {
+          "count": {
+            "description": "How many photos and videos a smart album with these rules would hold",
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "count"
+        ],
+        "type": "object"
+      },
+      "SmartAlbumResponseDto": {
+        "properties": {
+          "albumId": {
+            "description": "Album ID",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+            "type": "string"
+          },
+          "albumName": {
+            "description": "Album name",
+            "type": "string"
+          },
+          "createdAt": {
+            "description": "When the album became smart",
+            "format": "date-time",
+            "type": "string"
+          },
+          "filter": {
+            "$ref": "#/components/schemas/SearchFilter",
+            "description": "The rules: the search filter whose matches the album holds"
+          },
+          "syncError": {
+            "description": "Why it could not be brought in line with its rules last time, if so",
+            "nullable": true,
+            "type": "string"
+          },
+          "syncedAt": {
+            "description": "When it was last brought in line with its rules, if it has been",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "When its rules last changed",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "albumId",
+          "albumName",
+          "createdAt",
+          "filter",
+          "syncError",
+          "syncedAt",
+          "updatedAt"
+        ],
+        "type": "object"
+      },
+      "SmartAlbumUpdateDto": {
+        "properties": {
+          "filter": {
+            "$ref": "#/components/schemas/SearchFilter",
+            "description": "The rules: the search filter whose matches the album holds"
+          }
+        },
+        "required": [
+          "filter"
         ],
         "type": "object"
       },

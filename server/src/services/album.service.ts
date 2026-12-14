@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable, Optional } from '@nestjs/common';
 import {
   AddUsersDto,
   AlbumResponseDto,
@@ -16,6 +16,8 @@ import { BulkIdErrorReason, BulkIdResponseDto, BulkIdsDto } from 'src/dtos/asset
 import { AuthDto, isMetadataHidden } from 'src/dtos/auth.dto.js';
 import { MapMarkerResponseDto } from 'src/dtos/map.dto.js';
 import { AlbumUserRole, Permission } from 'src/enum.js';
+import { refuseSmartAlbums, withoutSmartAlbums } from 'src/immy/smart-album.guard.js';
+import { SmartAlbumRepository } from 'src/immy/smart-album.repository.js';
 import { AlbumAssetCount } from 'src/repositories/album.repository.js';
 import { BaseService } from 'src/services/base.service.js';
 import { addAssets, removeAssets } from 'src/utils/asset.util.js';
@@ -33,6 +35,9 @@ const mapAlbumMetadata = (metadata?: AlbumAssetCount) => ({
 
 @Injectable()
 export class AlbumService extends BaseService {
+  // Immy: refuses adding and removing photos by hand in smart albums.
+  @Optional() @Inject(SmartAlbumRepository) private smartAlbumRepository?: SmartAlbumRepository;
+
   async getStatistics(auth: AuthDto): Promise<AlbumStatisticsResponseDto> {
     const [owned, shared, notShared] = await Promise.all([
       this.albumRepository.getAll(auth.user.id, { isOwned: true }),
@@ -173,6 +178,7 @@ export class AlbumService extends BaseService {
   async addAssets(auth: AuthDto, id: string, dto: BulkIdsDto): Promise<BulkIdResponseDto[]> {
     const album = await this.findOrFail(id, auth.user.id);
     await this.requireAccess({ auth, permission: Permission.AlbumAssetCreate, ids: [id] });
+    await refuseSmartAlbums(this.smartAlbumRepository, [id]);
 
     const results = await addAssets(
       auth,
@@ -206,11 +212,10 @@ export class AlbumService extends BaseService {
       error: BulkIdErrorReason.DUPLICATE,
     };
 
-    const allowedAlbumIds = await this.checkAccess({
-      auth,
-      permission: Permission.AlbumAssetCreate,
-      ids: dto.albumIds,
-    });
+    const allowedAlbumIds = await withoutSmartAlbums(
+      this.smartAlbumRepository,
+      await this.checkAccess({ auth, permission: Permission.AlbumAssetCreate, ids: dto.albumIds }),
+    );
     if (allowedAlbumIds.size === 0) {
       results.error = BulkIdErrorReason.NO_PERMISSION;
       return results;
@@ -261,6 +266,7 @@ export class AlbumService extends BaseService {
 
   async removeAssets(auth: AuthDto, id: string, dto: BulkIdsDto): Promise<BulkIdResponseDto[]> {
     await this.requireAccess({ auth, permission: Permission.AlbumAssetDelete, ids: [id] });
+    await refuseSmartAlbums(this.smartAlbumRepository, [id]);
 
     const album = await this.findOrFail(id, auth.user.id);
     const results = await removeAssets(

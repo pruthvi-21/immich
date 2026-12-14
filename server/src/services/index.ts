@@ -1,3 +1,4 @@
+import { immyServices } from 'src/immy/index.js';
 import { ActivityService } from 'src/services/activity.service.js';
 import { AlbumService } from 'src/services/album.service.js';
 import { ApiKeyService } from 'src/services/api-key.service.js';
@@ -110,4 +111,5 @@ export const services = [
   ViewService,
   WorkflowExecutionService,
   WorkflowService,
+  ...immyServices,
 ];
