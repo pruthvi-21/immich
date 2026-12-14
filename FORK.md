@@ -35,6 +35,8 @@ copy, and deploy. Aim for every couple of months, and sooner for a security fix.
   already run, and merging a later release would bring migrations dated before ours.
 - **Endpoints live under `/api/immy/`**, so a future Immich endpoint can't clash with ours. Immich's own responses get
   only small additions, such as whether an album is smart.
+- **Immich's own mobile app (`mobile/`) is never changed.** The app side of our features lives only in Immy, its own
+  repo (pruthvi-21/immy). `mobile/` and its generated client take Immich's changes at each merge, nothing more.
 - **Going back to plain Immich** must stay possible: drop the `immy_` tables and swap the image back. Our features
   leave Immich's own data in a state plain Immich understands.
 
@@ -79,7 +81,7 @@ when its server lists it, and on plain Immich, where the endpoint doesn't exist,
 
 Images are built on the Mac, never by GitHub Actions: this fork is public, and so would its images be.
 
-- `immy/build-image.sh <n>` builds `immy-immich-server:v<Immich's version>-immy.<n>`, e.g. `v3.4.1-immy.1`. A build
+- `immy/build-image.sh <n>` builds `immy-server:v<Immich's version>-immy.<n>`, e.g. `v3.4.1-immy.1`. A build
   with uncommitted changes gets `-dirty` on its tag and is for the trial copy only.
 - Only the server image is ours; the machine-learning image stays Immich's.
 - Each deploy: back up the database, set the new tag in the compose file, restart. To go back, set the previous tag,
