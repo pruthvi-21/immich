@@ -6,21 +6,28 @@ merges in cheaply.
 
 ## Branches
 
-| Branch            | What it is                                                                                                  |
-| ----------------- | ----------------------------------------------------------------------------------------------------------- |
-| `main`            | Immich's development branch, untouched. Synced with GitHub's "Sync fork" whenever. Never built or deployed. |
-| `immy`            | The default branch and what runs: an Immich release plus our features.                                      |
-| `feat/…`, `fix/…` | One per piece of work, from `immy`, merged back into it when done and tested.                               |
+| Branch            | What it is                                                                                         |
+| ----------------- | -------------------------------------------------------------------------------------------------- |
+| `main`            | The Immich release `immy` is built on, untouched (now `v3.4.1`). Never press GitHub's "Sync fork". |
+| `immy`            | The default branch and what runs: an Immich release plus our features.                             |
+| `feat/…`, `fix/…` | One per piece of work, from `immy`, merged back into it when done and tested.                      |
 
 ## Updating to a new Immich release
 
-Merge Immich's **release tags**, never the tip of `main`: between releases `main` carries unreleased code and database
+Merge Immich's **release tags**, never the tip of Immich's `main`: between releases it carries unreleased code and database
 migrations that aren't finished.
 
 ```bash
 git fetch upstream tag v3.6.0 --no-tags   # upstream = https://github.com/immich-app/immich.git
 git switch immy
 git merge v3.6.0
+```
+
+Then move `main` to the same release, so `main` compared with `immy` shows only our commits:
+
+```bash
+git branch -f main v3.6.0
+git push --force-with-lease origin main
 ```
 
 Then go through [Immich files we touch](#immich-files-we-touch) for clashes, run the tests, try the build on the trial
