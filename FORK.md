@@ -37,6 +37,9 @@ copy, and deploy. Aim for every couple of months, and sooner for a security fix.
   only small additions, such as whether an album is smart.
 - **Immich's own mobile app (`mobile/`) is never changed.** The app side of our features lives only in Immy, its own
   repo (pruthvi-21/immy). `mobile/` and its generated client take Immich's changes at each merge, nothing more.
+- **The web's look goes in Custom CSS, not code:** `immy/custom.css` makes the web boxy like Immy. It is pasted into
+  Administration > Settings > Theme Settings > Custom CSS, which the server sends to every page, so Immich's web
+  code stays as it is. Change the file first, then paste it again.
 - **Going back to plain Immich** must stay possible: drop the `immy_` tables and swap the image back. Our features
   leave Immich's own data in a state plain Immich understands.
 

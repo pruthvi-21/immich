@@ -1,0 +1,66 @@
+/*
+ * Immy: a boxy web app, for Administration > Settings > Theme Settings > Custom CSS.
+ * Small corners as in the Immy app: 4px for controls, cards, dialogs and pictures; 2px for thin bars, dots and switch knobs.
+ * Loading spinners stay round, and what Immich leaves square stays square.
+ */
+
+/* Everything Immich rounds */
+[class*='rounded']:not([class*='animate-spin']),
+#main-search-bar,
+#dashboard-navbar figure {
+  border-radius: 4px !important;
+}
+
+/* What Immich leaves square */
+[class~='rounded-none']:not([class*='animate-spin']) {
+  border-radius: 0 !important;
+}
+
+/* Rounded on one side only, like Sign Out at the bottom of the account panel */
+[class*='rounded-t-'][class*='rounded']:not([class*='rounded-t-none']) {
+  border-radius: 4px 4px 0 0 !important;
+}
+[class*='rounded-b-'][class*='rounded']:not([class*='rounded-b-none']) {
+  border-radius: 0 0 4px 4px !important;
+}
+
+/* Thin bars and dots in the sidebar: the storage bar and the server's status dot */
+#sidebar [class*='rounded-full'] {
+  border-radius: 2px !important;
+}
+
+/* Switches as in the Immy app: a square knob that fills the track and slides, without growing */
+button[role='switch'] {
+  border-radius: 4px !important;
+}
+button[role='switch'] > span {
+  width: 24px !important;
+  height: 24px !important;
+  margin: 2px !important;
+  border-radius: 2px !important;
+  scale: 1 !important;
+  translate: 0 0 !important;
+}
+button[role='switch'] > span[data-state='checked'] {
+  translate: 20px 0 !important;
+}
+[dir='rtl'] button[role='switch'] > span[data-state='checked'] {
+  translate: -20px 0 !important;
+}
+
+/* A smaller search bar: 40px tall, at most 640px wide, in a header to match */
+:root {
+  --navbar-height: 58px !important;
+  --navbar-height-md: 58px !important;
+}
+#main-search-bar {
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+/* The logo is 48px tall; let it overhang so it doesn't push the search bar off centre */
+#dashboard-navbar a[href='/photos'] img {
+  margin-block: -4px !important;
+}
+#dashboard-navbar [class*='max-w-5xl'] {
+  max-width: 640px !important;
+}
