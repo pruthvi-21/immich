@@ -1,6 +1,7 @@
 <script lang="ts">
   import { getPagesProvider, getSettingsProvider } from '#lib/commands.ts';
   import OnEvents from '#lib/components/OnEvents.svelte';
+  import { immyLogos } from '#lib/immy/logo/index.ts';
   import { authManager } from '#lib/managers/auth-manager.svelte.ts';
   import { eventManager } from '#lib/managers/event-manager.svelte.ts';
   import ServerRestartingModal from '#lib/modals/ServerRestartingModal.svelte';
@@ -22,6 +23,7 @@
     ScreencastOverlay,
     TooltipProvider,
     defaultProvider,
+    logoManager,
     modalManager,
     setLocale,
     setTranslations,
@@ -41,6 +43,9 @@
   import NavigationLoadingBar from './NavigationLoadingBar.svelte';
   import UploadPanel from './UploadPanel.svelte';
   import VersionAnnouncement from './VersionAnnouncement.svelte';
+
+  // Immy: our logo everywhere Immich shows its own.
+  logoManager.setLogo(immyLogos);
 
   interface Props {
     children?: Snippet;
